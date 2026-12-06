@@ -148,28 +148,29 @@ function App() {
           <div className="hero-visual" aria-label="Abishay Karlapudi portrait">
             <div className="halftone-frame" style={{ width: '100%', height: '600px', position: 'relative' }}>
               <HalftoneReveal
-                src="/profile-photo.jpg"
-                mode="duotone"
+                src="/profile-photo.png"
+                mode="mono"
                 shape="dot"
                 cellSize={6}
                 angle={45}
-                inkColor="#dff1ff"
+                inkColor="#f4f1ea"
                 paperColor="#041525"
                 revealRadius={160}
                 dotScale={1}
-                contrast={1.18}
-                brightness={-0.04}
+                contrast={1.1}
+                brightness={0}
                 invert={false}
                 roughness={0}
                 misregistration={0}
-                fit="cover"
-                accentColor="#0aa7ff"
-                softness={0.65}
+                fit="contain"
+                accentColor="#ff4f2a"
+                softness={0.6}
                 linger={1.2}
                 reverse={false}
                 wander={false}
                 clickBurst
                 intro
+                transparent
               />
             </div>
           </div>

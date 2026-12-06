@@ -67,6 +67,7 @@ uniform float uReverse;
 uniform float uIntro;
 uniform vec4 uBursts[4];
 uniform float uBurstWidth;
+uniform float uTransparent;
 out vec4 outColor;
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
@@ -281,8 +282,9 @@ void main() {
   float w = max(fwidth(d), 0.0001) * 0.75;
   float k = smoothstep(r + w, r - w, d) * clamp(r / (w * 2.0), 0.0, 1.0);
   vec4 sharp = photo(p, 0.0, 0.0);
-  vec3 real = mix(uPaper, sharp.rgb, sharp.a);
-  outColor = vec4(mix(print, real, k), 1.0);
+  vec3 real = uTransparent > 0.5 ? sharp.rgb : mix(uPaper, sharp.rgb, sharp.a);
+  float outAlpha = uTransparent > 0.5 ? sharp.a : 1.0;
+  outColor = vec4(mix(print, real, k), outAlpha);
 }`;
 
 const MODES = { mono: 0, duotone: 1, color: 2 };
@@ -384,6 +386,7 @@ const HalftoneReveal = ({
   wander = false,
   clickBurst = true,
   intro = true,
+  transparent = false,
   className = '',
   style
 }) => {
@@ -411,7 +414,8 @@ const HalftoneReveal = ({
     reverse,
     wander,
     clickBurst,
-    intro
+    intro,
+    transparent
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -420,7 +424,8 @@ const HalftoneReveal = ({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: false,
       antialias: false,
       depth: false,
       stencil: false,
@@ -468,7 +473,8 @@ const HalftoneReveal = ({
       'uReverse',
       'uIntro',
       'uBursts',
-      'uBurstWidth'
+      'uBurstWidth',
+      'uTransparent'
     ]);
 
     const vao = gl.createVertexArray();
@@ -619,6 +625,8 @@ const HalftoneReveal = ({
       const image = state.image;
       const intro = !image ? 0 : !s.intro || reduce ? 1 : Math.min(1, (now - state.introStart) / 1000 / INTRO_SECONDS);
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(viewProgram);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, imageTexture);
@@ -650,6 +658,7 @@ const HalftoneReveal = ({
       gl.uniform1f(viewUniforms.uIntro, 1 - (1 - intro) * (1 - intro));
       gl.uniform4fv(viewUniforms.uBursts, burstData);
       gl.uniform1f(viewUniforms.uBurstWidth, Math.max(60, s.revealRadius * 0.9));
+      gl.uniform1f(viewUniforms.uTransparent, s.transparent ? 1 : 0);
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);

@@ -277,26 +277,14 @@ a {
   padding: 10px 0;
 }
 
-.hero-visual::before {
-  content: "";
-  position: absolute;
-  width: 440px;
-  height: 440px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(10, 167, 255, 0.2) 0%, rgba(10, 167, 255, 0.06) 45%, transparent 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .halftone-frame {
-  max-width: 480px;
+  max-width: 520px;
   border: none;
   box-shadow: none;
   background: transparent;
   cursor: default;
-  z-index: 1;
-  -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 48%, #000 46%, rgba(0, 0, 0, 0.72) 68%, transparent 96%);
-  mask-image: radial-gradient(ellipse 76% 80% at 50% 48%, #000 46%, rgba(0, 0, 0, 0.72) 68%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
 /* Feature strip */
