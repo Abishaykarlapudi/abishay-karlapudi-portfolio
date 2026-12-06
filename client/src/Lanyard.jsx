@@ -1224,10 +1224,6 @@ const Lanyard = ({
           const pullY = Math.max(0, event.clientY - grabStart.y);
           const ratio = clamp(pullY / threshold, 0, 1);
           callbacksRef.current.onPullProgress?.(ratio);
-          if (ratio >= 1) {
-            unlocked = true;
-            callbacksRef.current.onPullUnlock?.();
-          }
         }
         start();
         return;
@@ -1243,7 +1239,7 @@ const Lanyard = ({
       if (grabStart && !unlocked) {
         const threshold = Math.max(40, callbacksRef.current.pullThreshold || 100);
         const pullY = Math.max(0, event.clientY - grabStart.y);
-        if (pullY >= threshold * 0.75) {
+        if (pullY >= threshold * 0.85) {
           unlocked = true;
           callbacksRef.current.onPullProgress?.(1);
           callbacksRef.current.onPullUnlock?.();
