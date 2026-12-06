@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import HalftoneReveal from './HalftoneReveal';
+import Lanyard from './Lanyard';
 import './style.css';
 
 const skillCategories = [
@@ -60,9 +61,35 @@ const navItems = [
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocking, setIsUnlocking] = useState(false);
+  const [pullProgress, setPullProgress] = useState(0);
+  const unlockTimerRef = useRef(null);
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const handleUnlock = () => {
+    if (isUnlocking || isUnlocked) return;
+    setPullProgress(1);
+    setIsUnlocking(true);
+    unlockTimerRef.current = window.setTimeout(() => {
+      setIsUnlocked(true);
+    }, 650);
+  };
+
+  useEffect(() => {
+    document.body.style.overflow = isUnlocked ? '' : 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isUnlocked]);
+
+  useEffect(() => {
+    return () => {
+      if (unlockTimerRef.current) window.clearTimeout(unlockTimerRef.current);
+    };
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -87,6 +114,49 @@ function App() {
 
   return (
     <div className="site-shell">
+      {!isUnlocked && (
+        <div className={`lanyard-gate ${isUnlocking ? 'unlocking' : ''}`} role="dialog" aria-label="Interactive ID Card Entry">
+          <div className="lanyard-stage" style={{ width: '100%', height: '600px' }}>
+            <Lanyard
+              frontImage="/card-front.png"
+              backImage="/card-back.png"
+              strapImage="/band.png"
+              imageFit="cover"
+              cardColor="#ffffff"
+              orientation="portrait"
+              finish="glossy"
+              cornerRadius={0.3}
+              size={0.6}
+              anchor="center"
+              strapLength={0.5}
+              strapColor="#111111"
+              strapWidth={0.65}
+              metal="silver"
+              gravity={1}
+              damping={0.5}
+              elasticity={0.5}
+              breeze={0.5}
+              interactive
+              intro
+              pullThreshold={95}
+              onPullProgress={setPullProgress}
+              onPullUnlock={handleUnlock}
+            />
+          </div>
+          <div className="lanyard-hud">
+            <div className="lanyard-progress-track" aria-hidden="true">
+              <div className="lanyard-progress-fill" style={{ width: `${Math.round(pullProgress * 100)}%` }} />
+            </div>
+            <p className="lanyard-hint">
+              {isUnlocking ? 'Opening portfolio...' : 'Grab & pull the ID card down to open'}
+            </p>
+            <button type="button" className="lanyard-skip" onClick={handleUnlock}>
+              Enter directly ↓
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Navigation Header */}
       <header className="nav">
         <a className="brand" href="#home" aria-label="Abishay Karlapudi home">

@@ -862,3 +862,80 @@ footer {
     gap: 20px;
   }
 }
+
+/* Lanyard Pull-to-Enter Gate */
+.lanyard-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: radial-gradient(circle at 50% 35%, rgba(10, 167, 255, 0.14), transparent 45%),
+    linear-gradient(135deg, #03121f, #061b2c 55%, #031321);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.lanyard-gate.unlocking {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lanyard-stage {
+  width: 100%;
+  max-height: calc(100vh - 130px);
+  flex: 1 1 auto;
+}
+
+.lanyard-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 28px;
+  text-align: center;
+  user-select: none;
+}
+
+.lanyard-progress-track {
+  width: 220px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(191, 208, 228, 0.18);
+  overflow: hidden;
+}
+
+.lanyard-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0aa7ff, #7dd3fc);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.lanyard-hint {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cfe3f6;
+}
+
+.lanyard-skip {
+  background: transparent;
+  border: 1px solid rgba(10, 167, 255, 0.35);
+  color: #7dc4f5;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lanyard-skip:hover {
+  background: rgba(10, 167, 255, 0.14);
+  color: #ffffff;
+  border-color: var(--accent);
+}
