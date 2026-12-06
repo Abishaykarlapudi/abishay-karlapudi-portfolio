@@ -279,18 +279,10 @@ a {
 
 .halftone-frame {
   max-width: 480px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(10, 167, 255, 0.35);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(10, 167, 255, 0.16);
-  background: #120f17;
-  cursor: crosshair;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.halftone-frame:hover {
-  border-color: rgba(10, 167, 255, 0.65);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 45px rgba(10, 167, 255, 0.25);
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  cursor: default;
 }
 
 /* Feature strip */

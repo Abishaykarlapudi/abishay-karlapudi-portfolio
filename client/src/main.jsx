@@ -154,7 +154,7 @@ function App() {
                 cellSize={6}
                 angle={45}
                 inkColor="#f4f1ea"
-                paperColor="#120f17"
+                paperColor="#041525"
                 revealRadius={160}
                 dotScale={1}
                 contrast={1.1}
@@ -162,7 +162,7 @@ function App() {
                 invert={false}
                 roughness={0}
                 misregistration={0}
-                fit="contain"
+                fit="cover"
                 accentColor="#ff4f2a"
                 softness={0.6}
                 linger={1.2}
