@@ -149,22 +149,22 @@ function App() {
             <div className="halftone-frame" style={{ width: '100%', height: '600px', position: 'relative' }}>
               <HalftoneReveal
                 src="/profile-photo.jpg"
-                mode="mono"
+                mode="duotone"
                 shape="dot"
                 cellSize={6}
                 angle={45}
-                inkColor="#f4f1ea"
+                inkColor="#dff1ff"
                 paperColor="#041525"
                 revealRadius={160}
                 dotScale={1}
-                contrast={1.1}
-                brightness={0}
+                contrast={1.18}
+                brightness={-0.04}
                 invert={false}
                 roughness={0}
                 misregistration={0}
                 fit="cover"
-                accentColor="#ff4f2a"
-                softness={0.6}
+                accentColor="#0aa7ff"
+                softness={0.65}
                 linger={1.2}
                 reverse={false}
                 wander={false}
