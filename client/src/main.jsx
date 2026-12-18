@@ -45,7 +45,7 @@ const skillCategories = [
 ];
 
 const socialLinks = [
-  { icon: 'in', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { icon: 'in', label: 'LinkedIn', href: 'https://www.linkedin.com/in/abishay-karlapudi/' },
   { icon: 'GH', label: 'GitHub', href: 'https://github.com/Abishaykarlapudi' },
   { icon: '✉', label: 'Email', href: 'mailto:kabishay1@gmail.com' }
 ];
@@ -640,13 +640,13 @@ function App() {
                     ☎ <a href="tel:+918309617699">+91 8309617699</a>
                   </span>
                   <span>
-                    📍 6-133/3, Vidhyanagar, Guntur, Andhra Pradesh – 522007
+                    📍 Guntur, Andhra Pradesh
                   </span>
                   <span>
                     💻 <a href="https://github.com/Abishaykarlapudi" target="_blank" rel="noreferrer">github.com/Abishaykarlapudi</a>
                   </span>
                   <span>
-                    🔗 <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn Profile</a>
+                    🔗 <a href="https://www.linkedin.com/in/abishay-karlapudi/" target="_blank" rel="noreferrer">LinkedIn Profile</a>
                   </span>
                 </div>
               </div>
@@ -684,7 +684,7 @@ function App() {
                 </label>
                 <label>
                   Message
-                  <textarea
+                  <textarea maxLength={3000}
                     rows="5"
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -695,7 +695,7 @@ function App() {
                 <button className="btn primary" type="submit" disabled={loading}>
                   {loading ? 'Sending...' : 'Send message ↗'}
                 </button>
-                {status && <p className="success">{status}</p>}
+                <p className="muted">Your details are saved so Abishay can reply. Please do not include sensitive information.</p>{status && <p className="success" role="status">{status}</p>}
               </form>
             </AnimatedContent>
           </main>

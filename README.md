@@ -5,7 +5,7 @@ Personal developer portfolio for **Abishay Karlapudi**, showcasing professional 
 🌐 **Live URL**: [abishay-karlapudi-portfolio.onrender.com](https://abishay-karlapudi-portfolio.onrender.com)  
 📂 **GitHub**: [github.com/Abishaykarlapudi](https://github.com/Abishaykarlapudi)  
 📫 **Email**: [kabishay1@gmail.com](mailto:kabishay1@gmail.com) | 📞 **Phone**: +91 8309617699  
-📍 **Location**: 6-133/3, Vidhyanagar, Guntur, Andhra Pradesh – 522007
+📍 **Location**: Guntur, Andhra Pradesh
 
 ---
 
@@ -87,3 +87,24 @@ npm start
 
 ### Docker & Render Deployment
 The project includes a multi-stage `Dockerfile` and `render.yaml` for automatic continuous deployment on Render.
+
+### Contact-form notification (Render)
+
+The form saves a visitor's name, email, subject and message in MongoDB first.
+The mail feature is disabled until all three environment variables are configured
+on this portfolio service in Render:
+
+- `PORTFOLIO_BREVO_API_KEY`: a separate restricted Brevo key with transactional email access.
+- `PORTFOLIO_MAIL_FROM`: a sender verified in the same Brevo account.
+- `PORTFOLIO_CONTACT_INBOX`: your inbox. Visitors cannot pick this destination.
+
+Store the key only in Render's Environment settings. If Brevo's IP restriction
+is enabled, verify and allow only this Render service's outbound ranges; don't
+disable the restriction. Once the service is live, submit one fictional message
+and verify it reached the configured inbox. Provider acceptance alone does not
+confirm delivery. The visitor is the Reply-To address, not the sender.
+Submissions saved before mail setup are not sent retroactively. Messages saved
+during a delivery problem remain in MongoDB for review.
+
+Run `node --test server/test/contact.test.js` for validation, mail payload, and
+rate-limit checks. These tests never contact Brevo.
